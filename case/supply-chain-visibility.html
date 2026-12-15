@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply Chain Visibility Tool | Sheldon Dcosta</title>
+<meta name="description" content="An order-tracking platform built around the stage gates every order passes through, so late orders surface before the ship date.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ne" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4L3 8l4 4"/></symbol>
+  <symbol id="i-next" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20h24M24 12l8 8-8 8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 10 10" fill="currentColor"><path d="M2.2 1.2v7.6L8.6 5z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></symbol>
+</svg>
+<nav class="nav"><div class="wrap">
+  <a class="back" href="../#work"><svg aria-hidden="true"><use href="#i-back"/></svg>All projects</a>
+  <a class="logo" href="../">Sheldon Dcosta</a>
+</div></nav>
+
+<header class="c-hero"><div class="wrap">
+  <p class="c-tags">Supply chain · Manufacturing · AI assistant</p>
+  <h1>Supply Chain Visibility Tool</h1>
+  <p class="c-lede">An order-tracking platform built around the stage gates every order passes through, so late orders surface before the ship date.</p>
+  <dl class="meta"><div><dt>Role</dt><dd>Product manager, forward-deployed</dd></div><div><dt>Client</dt><dd>ITC Spices</dd></div><div><dt>Timeline</dt><dd>Prototype in 2 weeks, live in 6</dd></div><div><dt>Platform</dt><dd>Web, on AWS</dd></div></dl>
+</div></header>
+
+<div class="c-media"><div class="wrap"><div class="stage"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="url">supply-chain-tool-iota.vercel.app</span></div>
+  <video src="../assets/video/scv.mp4" poster="../assets/video/scv-poster.webp" muted loop playsinline preload="metadata" aria-label="Screen recording: scrolling sales orders and their stage gates, then the OTIF dashboard"></video>
+  <button class="vplay" type="button" aria-label="Play screen recording"><span class="c"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="t">Play demo</span></button>
+  <div class="vload" aria-live="polite"><i class="spin" aria-hidden="true"></i>Loading preview</div>
+</div></div></div></div>
+
+<main class="story"><div class="wrap">
+<section class="sec"><h2>The problem</h2><div class="body"><p class="big">Tracing one order took 5 spreadsheets and 3 phone calls.</p><p>ITC Spices ran its order book on Excel, email and calls between the head office and its factories. Order data lagged 48 to 72 hours behind the floor, orders slipped without warning, and on-time, in-full delivery (OTIF) sat at about 75%. Leadership was making decisions on stale data, for a business earning about INR 30 crore a month in profit.</p></div></section><section class="sec"><h2>Why we built it</h2><div class="body"><p>The first request was forecasting. Factory visits showed the real gap was simpler: nobody could see where an order was. Forecasting on top of untracked orders would have been forecasting on guesses, so I chose to build live visibility first and add forecasting after.</p></div></section><section class="sec"><h2>What I did</h2><div class="body"><ul><li>Spent about 3 months on site at the head office, 5 factories and about 10 smaller plants, interviewing line workers, plant managers and the supply chain head.</li><li>Built a working prototype in 2 weeks that won the evaluation against 6 other vendors.</li><li>Wrote the requirements, ran the sprints with the engineers and took it to production in 6 weeks.</li><li>Planned the rollout plant by plant, starting with the smallest plants, with onboarding in the local language.</li></ul></div></section><section class="sec"><h2>What I built</h2><div class="body"><ul><li><b>Stage gates</b> for every customer order, with planned dates worked out from lead times and plant capacity.</li><li><b>Delay tracking</b> that flags the late stage and pushes the forecast out before the ship date.</li><li><b>OTIF reporting</b> at market, customer and internal level, plus a visibility score for the order book.</li><li><b>Role-based views</b> for leadership and for stage-gate managers on the floor.</li><li><b>An AI assistant</b> that answers order questions in plain language, with charts.</li></ul></div></section><section class="sec"><h2>Challenges and how we overcame them</h2><div class="body"><div class="ch"><h3>Scope kept changing</h3><p>ITC kept adding and changing requirements because they had nothing visual to react to, and doubted we understood their supply chain.</p><p class="fix">I replaced the requirements document with a clickable prototype. Once teams could use it, feedback became concrete and scope settled.</p></div><div class="ch"><h3>A 4-month IT security review</h3><p>ITC's IT team ran a strict review with internal and external audits before the platform could go live on their infrastructure.</p><p class="fix">We commissioned a third-party audit ahead of ITC's own, fixed most findings before their auditors arrived, and I followed up the approval chain in person.</p></div><div class="ch"><h3>Head office adoption stalled at 5 users</h3><p>Managers said the platform was being used. On the floor, only 1 or 2 people per team were using it.</p><p class="fix">I watched how each team actually worked. They lived in Excel and moved with arrow keys, so we added spreadsheet-style keyboard navigation. Use grew from 5 to 55 people in 3 weeks.</p></div><div class="ch"><h3>Shared, old factory laptops</h3><p>Factory staff shared slow devices, and many were not used to web software.</p><p class="fix">We kept screens light and spreadsheet-like, and onboarded each plant in person in the local language.</p></div></div></section><section class="sec"><h2>Results</h2><div class="body"><div class="results"><div class="r"><span class="big">75% to 90%</span><span>on-time, in-full delivery, measured by ITC</span></div><div class="r"><span class="big">90%</span><span>less manual order reporting, 200+ hours saved a week (validated by ITC)</span></div><div class="r"><span class="big">6 weeks</span><span>from prototype to production</span></div><div class="r"><span class="big">Under 12 hours</span><span>order data lag, down from 48 to 72 hours</span></div><div class="r"><span class="big">100</span><span>daily users across 10 factories</span></div><div class="r"><span class="big">INR 1,000+ crore</span><span>of annual orders visible in one place</span></div></div><p class="src">The same concept was later built for companies such as Legendairy Milk and DHL.</p></div></section><section class="sec"><h2>What I learned</h2><div class="body"><p class="big">Adoption is the real risk, so watch how people work, not what their managers report.</p><p>The arrow-key fix took a day to build and did more for adoption than any feature on the roadmap.</p></div></section>
+<section class="sec"><h2>Try it</h2><div class="body"><div class="try"><a class="btn btn-dark" href="https://supply-chain-tool-iota.vercel.app/login" target="_blank" rel="noopener">Open prototype <svg aria-hidden="true"><use href="#i-ne"/></svg></a></div><div class="creds">Admin <button class="cv" data-copy="admin@demo.com" aria-label="Copy admin email">admin@demo.com<svg aria-hidden="true"><use href="#i-copy"/></svg></button><button class="cv" data-copy="12345678" aria-label="Copy admin password">12345678<svg aria-hidden="true"><use href="#i-copy"/></svg></button></div><div class="creds">Stage gate manager <button class="cv" data-copy="manager@demo.com" aria-label="Copy manager email">manager@demo.com<svg aria-hidden="true"><use href="#i-copy"/></svg></button><button class="cv" data-copy="12345678" aria-label="Copy manager password">12345678<svg aria-hidden="true"><use href="#i-copy"/></svg></button></div></div></section>
+</div></main>
+
+<a class="next" href="procurement-platform.html"><div class="wrap"><div><small>Next project</small><b>Procurement Platform</b></div><svg aria-hidden="true"><use href="#i-next"/></svg></div></a>
+<footer class="foot"><div class="wrap"><span>Sheldon Dcosta</span><span><a href="mailto:sheldondcostawork@gmail.com">sheldondcostawork@gmail.com</a></span></div></footer>
+<script src="../assets/case.js"></script>
+</body>
+</html>

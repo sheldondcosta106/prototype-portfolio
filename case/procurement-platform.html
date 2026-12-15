@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procurement Platform | Sheldon Dcosta</title>
+<meta name="description" content="A supply chain suite for an FMCG manufacturer, with procurement at its core and an AI copilot that traces problems back to their cause.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ne" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4L3 8l4 4"/></symbol>
+  <symbol id="i-next" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20h24M24 12l8 8-8 8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 10 10" fill="currentColor"><path d="M2.2 1.2v7.6L8.6 5z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></symbol>
+</svg>
+<nav class="nav"><div class="wrap">
+  <a class="back" href="../#work"><svg aria-hidden="true"><use href="#i-back"/></svg>All projects</a>
+  <a class="logo" href="../">Sheldon Dcosta</a>
+</div></nav>
+
+<header class="c-hero"><div class="wrap">
+  <p class="c-tags">FMCG · Procurement · AI copilot</p>
+  <h1>Procurement Platform</h1>
+  <p class="c-lede">A supply chain suite for an FMCG manufacturer, with procurement at its core and an AI copilot that traces problems back to their cause.</p>
+  <dl class="meta"><div><dt>Role</dt><dd>Product manager</dd></div><div><dt>Industry</dt><dd>FMCG manufacturing</dd></div><div><dt>Type</dt><dd>Working prototype</dd></div><div><dt>Access</dt><dd>Open demo, no login</dd></div></dl>
+</div></header>
+
+<div class="c-media"><div class="wrap"><div class="stage"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="url">procurement-platform-demo.vercel.app</span></div>
+  <video src="../assets/video/proc.mp4" poster="../assets/video/proc-poster.webp" muted loop playsinline preload="metadata" aria-label="Screen recording: the supply chain command center, then the AI copilot answering why a product is at OTIF risk"></video>
+  <button class="vplay" type="button" aria-label="Play screen recording"><span class="c"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="t">Play demo</span></button>
+  <div class="vload" aria-live="polite"><i class="spin" aria-hidden="true"></i>Loading preview</div>
+</div></div></div></div>
+
+<main class="story"><div class="wrap">
+<section class="sec"><h2>The problem</h2><div class="body"><p class="big">Buyers could not see how one late purchase order hits deliveries and cash.</p><p>Procurement, production, quality, inventory and dispatch usually run in separate tools. A stuck requisition or a failed quality batch shows up as a missed delivery days later, and nobody can trace it back quickly.</p></div></section><section class="sec"><h2>What I built</h2><div class="body"><ul><li><b>A command center</b> with OTIF, fill rate, open orders, inventory days and live alerts, plus search across every supply chain record.</li><li><b>The full procurement flow:</b> requisitions, purchase orders, goods receipts, returns to supplier and suppliers.</li><li><b>Procurement forecasting</b> and a cash flow and budget view.</li><li><b>Connected modules</b> for sales orders, production, quality, inventory, distribution, dispatch and returns.</li><li><b>An AI copilot</b> that diagnoses supply chain issues, recommends suppliers, forecasts cash flow and drafts purchase orders.</li></ul></div></section><section class="sec"><h2>How the AI copilot works</h2><div class="body"><p>Ask "Why is this product at OTIF risk?" and the copilot follows the chain: the short sales order, the production batch stuck in quality hold, the raw material it consumed, and the purchase requisition waiting on finance approval. It ends with the root cause, the blocker, the revenue at risk, and a button to act on it.</p></div></section>
+<section class="sec"><h2>Try it</h2><div class="body"><div class="try"><a class="btn btn-dark" href="https://procurement-platform-demo.vercel.app/dashboard" target="_blank" rel="noopener">Open prototype <svg aria-hidden="true"><use href="#i-ne"/></svg></a></div><div class="creds">No login needed. Use the guided tour at the top right of the dashboard.</div></div></section>
+</div></main>
+
+<a class="next" href="factory-cmms.html"><div class="wrap"><div><small>Next project</small><b>Factory CMMS</b></div><svg aria-hidden="true"><use href="#i-next"/></svg></div></a>
+<footer class="foot"><div class="wrap"><span>Sheldon Dcosta</span><span><a href="mailto:sheldondcostawork@gmail.com">sheldondcostawork@gmail.com</a></span></div></footer>
+<script src="../assets/case.js"></script>
+</body>
+</html>

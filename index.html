@@ -34,10 +34,10 @@
   em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
 
   /* Nav */
-  .nav { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.96); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  .nav { position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 1px solid transparent; transition: border-color .3s; }
   .nav.scrolled { border-bottom-color: var(--line); }
   .nav .wrap { height: 72px; display: flex; align-items: center; justify-content: space-between; }
-  .logo { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; text-decoration: none; }
+  .logo { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
   .nav ul { list-style: none; display: flex; align-items: center; gap: 32px; margin: 0; padding: 0; font-size: 15px; }
   .nav ul a { text-decoration: none; color: var(--ink-2); transition: color .2s; }
   .nav ul a:hover { color: var(--ink); }
@@ -84,7 +84,9 @@
   .metric .big { display: block; font-family: var(--serif); font-style: italic; font-size: clamp(2.6rem, 4vw, 3.5rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: 8px; }
   .metric .lbl { font-size: 15px; color: var(--ink-2); max-width: 24em; display: block; }
   .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; position: relative; }
-  .note { font-size: 13.5px; color: var(--ink-3); }
+  .note { font-size: 13.5px; color: var(--ink-3); flex-basis: 100%; }
+  .linkbtn { flex-basis: 100%; text-align: left; appearance: none; border: 0; background: none; padding: 4px 0; font: inherit; font-size: 14px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #c4c5ca; cursor: pointer; width: max-content; flex-basis: auto; }
+  .linkbtn:hover { color: var(--ink); text-decoration-color: var(--ink); }
 
   .login { position: absolute; left: 0; bottom: calc(100% + 12px); z-index: 5; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: 0 2px 6px rgba(14,16,20,.08); min-width: 290px; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s var(--ease), transform .3s var(--ease); }
   .login.open { opacity: 1; transform: none; pointer-events: auto; }
@@ -102,9 +104,14 @@
   .bar i { width: 10px; height: 10px; border-radius: 50%; background: #e0e0e4; }
   .bar .url { margin-left: 14px; font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .frame { position: relative; }
-  .vbtn { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px 0 8px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-2); font: inherit; font-size: 12px; cursor: pointer; transition: border-color .2s, color .2s; }
-  .vbtn:hover { border-color: #c9cacf; color: var(--ink); }
-  .vbtn svg { width: 9px; height: 9px; }
+  .vplay { position: absolute; left: 0; right: 0; top: 36px; bottom: 0; display: grid; place-content: center; justify-items: center; gap: 12px; border: 0; padding: 0; background: rgba(14,16,20,.06); cursor: pointer; font: inherit; transition: opacity .35s var(--ease), background .3s; }
+  .vplay:hover { background: rgba(14,16,20,.1); }
+  .vplay .c { width: 76px; height: 76px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; box-shadow: 0 14px 28px -12px rgba(14,16,20,.5); transition: transform .35s var(--ease); }
+  .vplay:hover .c { transform: scale(1.07); }
+  .vplay .c svg { width: 22px; height: 22px; margin-left: 4px; }
+  .vplay .t { font-size: 13.5px; font-weight: 500; color: var(--ink); background: #fff; padding: 5px 12px; border-radius: 999px; box-shadow: 0 2px 6px rgba(14,16,20,.08); }
+  .frame.on .vplay { opacity: 0; pointer-events: none; }
+  .frame.on video { cursor: pointer; }
   .vload { position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 8px; padding: 7px 12px 7px 10px; border-radius: 999px; background: rgba(14,16,20,.8); color: #fff; font-size: 12.5px; opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s var(--ease); pointer-events: none; }
   .frame.loading .vload { opacity: 1; transform: none; }
   .spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; animation: spin .8s linear infinite; }
@@ -147,6 +154,8 @@
   @media (max-width: 600px) {
     .wrap { padding: 0 20px; }
     .nav ul li.hide-sm { display: none; }
+    .logo { font-size: 15px; }
+    .nav .btn-sm { font-size: 12.5px; padding: 0 12px; height: 34px; }
     .hero { padding: 48px 0 56px; }
     .hero h1 { margin-bottom: 24px; }
     .hero .sub { margin-bottom: 28px; }
@@ -188,7 +197,7 @@
     <ul>
       <li class="hide-sm"><a href="#work">Work</a></li>
       <li class="hide-sm"><a href="#approach">Approach</a></li>
-      <li><a class="btn btn-dark btn-sm mail" href="mailto:sheldondcostawork@gmail.com"><span>Get in touch</span></a></li>
+      <li><a class="btn btn-dark btn-sm mail" href="mailto:sheldondcostawork@gmail.com"><span>sheldondcostawork@gmail.com</span></a></li>
     </ul>
   </div>
 </nav>
@@ -224,9 +233,10 @@
             <p class="one">Tracks every order through its stage gates, from intake to dispatch, so late orders surface before the ship date.</p>
             <div class="metric"><span class="big">75% to 90%</span><span class="lbl">on-time, in-full delivery at ITC Spices, live in 6 weeks</span></div>
             <div class="acts">
-              <a class="btn btn-dark btn-sm" href="https://supply-chain-tool-iota.vercel.app/login" target="_blank" rel="noopener">Open prototype <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
-              <button class="btn btn-line btn-sm logbtn" aria-expanded="false">Demo login</button>
-              <div class="login" role="dialog" aria-label="Demo login">
+              <a class="btn btn-dark btn-sm" href="case/supply-chain-visibility.html">Read case study <svg aria-hidden="true"><use href="#i-r"/></svg></a>
+              <a class="btn btn-line btn-sm" href="https://supply-chain-tool-iota.vercel.app/login" target="_blank" rel="noopener">Open prototype <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
+              <button class="linkbtn logbtn" aria-expanded="false">Demo credentials</button>
+              <div class="login" role="dialog" aria-label="Demo credentials">
                 <p>Admin</p>
                 <div class="row"><button class="cv" data-copy="admin@demo.com" aria-label="Copy admin email">admin@demo.com<svg aria-hidden="true"><use href="#i-copy"/></svg></button><button class="cv" data-copy="12345678" aria-label="Copy admin password">12345678<svg aria-hidden="true"><use href="#i-copy"/></svg></button></div>
                 <p>Stage gate manager</p>
@@ -234,8 +244,8 @@
               </div>
             </div>
           </div>
-          <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="url">supply-chain-tool-iota.vercel.app</span><button class="vbtn" type="button" aria-label="Pause recording"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button></div>
-            <video src="assets/video/scv.mp4" poster="assets/video/scv-poster.webp" muted loop playsinline preload="metadata" aria-label="Screen recording: scrolling sales orders and their stage gates, then the OTIF dashboard"></video><div class="vload" aria-live="polite"><i class="spin" aria-hidden="true"></i>Loading preview</div></div></div>
+          <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="url">supply-chain-tool-iota.vercel.app</span></div>
+            <video src="assets/video/scv.mp4" poster="assets/video/scv-poster.webp" muted loop playsinline preload="metadata" aria-label="Screen recording: scrolling sales orders and their stage gates, then the OTIF dashboard"></video><button class="vplay" type="button" aria-label="Play screen recording"><span class="c"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="t">Play demo</span></button><div class="vload" aria-live="polite"><i class="spin" aria-hidden="true"></i>Loading preview</div></div></div>
         </article>
 
         <article class="slide" aria-roledescription="slide" aria-label="2 of 3: Procurement Platform" aria-hidden="true">
@@ -245,12 +255,13 @@
             <p class="one">Connects procurement, production, quality, inventory and dispatch, so buyers see how one late purchase order hits deliveries and cash.</p>
             <div class="metric"><span class="big">Ask, then act</span><span class="lbl">an AI copilot traces an at-risk order back to the purchase order blocking it</span></div>
             <div class="acts">
-              <a class="btn btn-dark btn-sm" href="https://procurement-platform-demo.vercel.app/dashboard" target="_blank" rel="noopener" tabindex="-1">Open prototype <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
+              <a class="btn btn-dark btn-sm" href="case/procurement-platform.html" tabindex="-1">Read case study <svg aria-hidden="true"><use href="#i-r"/></svg></a>
+              <a class="btn btn-line btn-sm" href="https://procurement-platform-demo.vercel.app/dashboard" target="_blank" rel="noopener" tabindex="-1">Open prototype <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
               <span class="note">No login needed</span>
             </div>
           </div>
-          <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="url">procurement-platform-demo.vercel.app</span><button class="vbtn" type="button" aria-label="Pause recording"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button></div>
-            <video src="assets/video/proc.mp4" poster="assets/video/proc-poster.webp" muted loop playsinline preload="none" aria-label="Screen recording: the supply chain command center, then the AI copilot answering why a product is at OTIF risk"></video><div class="vload" aria-live="polite"><i class="spin" aria-hidden="true"></i>Loading preview</div></div></div>
+          <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="url">procurement-platform-demo.vercel.app</span></div>
+            <video src="assets/video/proc.mp4" poster="assets/video/proc-poster.webp" muted loop playsinline preload="none" aria-label="Screen recording: the supply chain command center, then the AI copilot answering why a product is at OTIF risk"></video><button class="vplay" type="button" aria-label="Play screen recording"><span class="c"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="t">Play demo</span></button><div class="vload" aria-live="polite"><i class="spin" aria-hidden="true"></i>Loading preview</div></div></div>
         </article>
 
         <article class="slide" aria-roledescription="slide" aria-label="3 of 3: Factory CMMS" aria-hidden="true">
@@ -260,16 +271,17 @@
             <p class="one">Shows plant managers why machines stop, what each stoppage costs in output, and whether preventive maintenance is on schedule.</p>
             <div class="metric"><span class="big">Approved</span><span class="lbl">by the client, designed from interviews with plant and maintenance teams</span></div>
             <div class="acts">
-              <a class="btn btn-dark btn-sm" href="https://cmms-g3-prototype.vercel.app/login" target="_blank" rel="noopener" tabindex="-1">Open prototype <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
-              <button class="btn btn-line btn-sm logbtn" aria-expanded="false" tabindex="-1">Demo login</button>
-              <div class="login" role="dialog" aria-label="Demo login">
+              <a class="btn btn-dark btn-sm" href="case/factory-cmms.html" tabindex="-1">Read case study <svg aria-hidden="true"><use href="#i-r"/></svg></a>
+              <a class="btn btn-line btn-sm" href="https://cmms-g3-prototype.vercel.app/login" target="_blank" rel="noopener" tabindex="-1">Open prototype <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
+              <button class="linkbtn logbtn" aria-expanded="false" tabindex="-1">Demo credentials</button>
+              <div class="login" role="dialog" aria-label="Demo credentials">
                 <p>Admin</p>
                 <div class="row"><button class="cv" data-copy="admin@demo.app" aria-label="Copy admin email">admin@demo.app<svg aria-hidden="true"><use href="#i-copy"/></svg></button><button class="cv" data-copy="Admin@123" aria-label="Copy admin password">Admin@123<svg aria-hidden="true"><use href="#i-copy"/></svg></button></div>
               </div>
             </div>
           </div>
-          <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="url">cmms-g3-prototype.vercel.app</span><button class="vbtn" type="button" aria-label="Pause recording"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button></div>
-            <video src="assets/video/cmms.mp4" poster="assets/video/cmms-poster.webp" muted loop playsinline preload="none" aria-label="Screen recording: a recurring breakdown insight, then maintenance reports"></video><div class="vload" aria-live="polite"><i class="spin" aria-hidden="true"></i>Loading preview</div></div></div>
+          <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="url">cmms-g3-prototype.vercel.app</span></div>
+            <video src="assets/video/cmms.mp4" poster="assets/video/cmms-poster.webp" muted loop playsinline preload="none" aria-label="Screen recording: a recurring breakdown insight, then maintenance reports"></video><button class="vplay" type="button" aria-label="Play screen recording"><span class="c"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span class="t">Play demo</span></button><div class="vload" aria-live="polite"><i class="spin" aria-hidden="true"></i>Loading preview</div></div></div>
         </article>
 
       </div>
@@ -322,7 +334,7 @@
       s.setAttribute('aria-hidden', String(!on));
       s.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = on ? 0 : -1; });
       s.querySelectorAll('.login').forEach(function (l) { l.classList.remove('open'); });
-      if (on) { if (!reduce && v.dataset.userPaused !== '1') { v.currentTime = 0; play(v); } } else { v.pause(); }
+      if (!on) { v.pause(); v.closest('.frame').classList.remove('on'); }
     });
     dots.forEach(function (d, k) { d.setAttribute('aria-selected', String(k === i)); });
     if (user) paused = true;
@@ -351,7 +363,7 @@
   vp.addEventListener('mouseenter', function () { if (!paused) { paused = true; start(); } });
 
   var x0 = null;
-  vp.addEventListener('pointerdown', function (e) { if (e.target.closest('a,button')) return; x0 = e.clientX; });
+  vp.addEventListener('pointerdown', function (e) { if (e.target.closest('a,button,video')) return; x0 = e.clientX; });
   vp.addEventListener('pointerup', function (e) { if (x0 === null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1), true); });
 
   function play(v) {
@@ -360,13 +372,12 @@
     v.play().catch(function () { f.classList.remove('loading'); });
   }
   slides.forEach(function (s) {
-    var v = s.querySelector('video'), f = v.closest('.frame'), b = f.querySelector('.vbtn');
-    function label(playing) { b.querySelector('use').setAttribute('href', playing ? '#i-pause' : '#i-play'); b.querySelector('span').textContent = playing ? 'Pause' : 'Play'; b.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' recording'); }
+    var v = s.querySelector('video'), f = v.closest('.frame'), btn = f.querySelector('.vplay');
     v.addEventListener('waiting', function () { if (!v.paused) f.classList.add('loading'); });
-    v.addEventListener('playing', function () { f.classList.remove('loading'); label(true); });
-    v.addEventListener('pause', function () { f.classList.remove('loading'); label(false); });
-    b.addEventListener('click', function (e) { e.stopPropagation(); if (v.paused) { v.dataset.userPaused = ''; play(v); } else { v.dataset.userPaused = '1'; v.pause(); } paused = true; start(); });
-    if (reduce) label(false);
+    v.addEventListener('playing', function () { f.classList.remove('loading'); f.classList.add('on'); });
+    v.addEventListener('pause', function () { f.classList.remove('loading', 'on'); });
+    btn.addEventListener('click', function (e) { e.stopPropagation(); f.classList.add('on'); play(v); paused = true; start(); });
+    v.addEventListener('click', function (e) { e.stopPropagation(); if (!v.paused) v.pause(); });
   });
 
   var seen = false;
@@ -374,8 +385,7 @@
     es.forEach(function (en) {
       var v = slides[i].querySelector('video');
       if (en.isIntersecting) {
-        if (!seen) { seen = true; slides.forEach(function (s, k) { var w = s.querySelector('video'); if (k) { w.preload = 'auto'; w.load(); } }); go(0); }
-        else if (!reduce && v.dataset.userPaused !== '1') play(v);
+        if (!seen) { seen = true; slides.forEach(function (s, k) { var w = s.querySelector('video'); w.preload = 'auto'; if (k) w.load(); }); go(0); }
       }
       else { v.pause(); }
     });
