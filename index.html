@@ -100,7 +100,15 @@
   .frame { border-radius: 14px 0 0 14px; overflow: hidden; background: #fff; box-shadow: 0 28px 48px -28px rgba(14,16,20,.4), 0 2px 6px rgba(14,16,20,.06); }
   .bar { height: 36px; display: flex; align-items: center; gap: 7px; padding: 0 16px; background: #fafafa; border-bottom: 1px solid var(--line); }
   .bar i { width: 10px; height: 10px; border-radius: 50%; background: #e0e0e4; }
-  .bar span { margin-left: 14px; font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .url { margin-left: 14px; font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame { position: relative; }
+  .vbtn { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px 0 8px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-2); font: inherit; font-size: 12px; cursor: pointer; transition: border-color .2s, color .2s; }
+  .vbtn:hover { border-color: #c9cacf; color: var(--ink); }
+  .vbtn svg { width: 9px; height: 9px; }
+  .vload { position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 8px; padding: 7px 12px 7px 10px; border-radius: 999px; background: rgba(14,16,20,.8); color: #fff; font-size: 12.5px; opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s var(--ease); pointer-events: none; }
+  .frame.loading .vload { opacity: 1; transform: none; }
+  .spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
   .frame video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; background: #fff; }
 
   .dots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 26px; }
@@ -168,6 +176,8 @@
   <symbol id="i-down" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M4 9l4 4 4-4"/></symbol>
   <symbol id="i-l" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5L7 10l5.5 5.5"/></symbol>
   <symbol id="i-r" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5L13 10l-5.5 5.5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 10 10" fill="currentColor"><rect x="1.5" y="1" width="2.3" height="8" rx=".6"/><rect x="6.2" y="1" width="2.3" height="8" rx=".6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 10 10" fill="currentColor"><path d="M2.2 1.2v7.6L8.6 5z"/></symbol>
   <symbol id="i-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5"/></symbol>
   <symbol id="i-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></symbol>
 </svg>
@@ -178,7 +188,7 @@
     <ul>
       <li class="hide-sm"><a href="#work">Work</a></li>
       <li class="hide-sm"><a href="#approach">Approach</a></li>
-      <li><a class="btn btn-dark btn-sm" href="mailto:sheldondcostawork@gmail.com">Get in touch</a></li>
+      <li><a class="btn btn-dark btn-sm mail" href="mailto:sheldondcostawork@gmail.com"><span>Get in touch</span></a></li>
     </ul>
   </div>
 </nav>
@@ -224,8 +234,8 @@
               </div>
             </div>
           </div>
-          <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>supply-chain-tool-iota.vercel.app</span></div>
-            <video src="assets/video/scv.mp4" poster="assets/video/scv-poster.webp" muted loop playsinline preload="metadata" aria-label="Screen recording: scrolling sales orders and their stage gates, then the OTIF dashboard"></video></div></div>
+          <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="url">supply-chain-tool-iota.vercel.app</span><button class="vbtn" type="button" aria-label="Pause recording"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button></div>
+            <video src="assets/video/scv.mp4" poster="assets/video/scv-poster.webp" muted loop playsinline preload="metadata" aria-label="Screen recording: scrolling sales orders and their stage gates, then the OTIF dashboard"></video><div class="vload" aria-live="polite"><i class="spin" aria-hidden="true"></i>Loading preview</div></div></div>
         </article>
 
         <article class="slide" aria-roledescription="slide" aria-label="2 of 3: Procurement Platform" aria-hidden="true">
@@ -239,8 +249,8 @@
               <span class="note">No login needed</span>
             </div>
           </div>
-          <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>procurement-platform-demo.vercel.app</span></div>
-            <video src="assets/video/proc.mp4" poster="assets/video/proc-poster.webp" muted loop playsinline preload="none" aria-label="Screen recording: the supply chain command center, then the AI copilot answering why a product is at OTIF risk"></video></div></div>
+          <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="url">procurement-platform-demo.vercel.app</span><button class="vbtn" type="button" aria-label="Pause recording"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button></div>
+            <video src="assets/video/proc.mp4" poster="assets/video/proc-poster.webp" muted loop playsinline preload="none" aria-label="Screen recording: the supply chain command center, then the AI copilot answering why a product is at OTIF risk"></video><div class="vload" aria-live="polite"><i class="spin" aria-hidden="true"></i>Loading preview</div></div></div>
         </article>
 
         <article class="slide" aria-roledescription="slide" aria-label="3 of 3: Factory CMMS" aria-hidden="true">
@@ -258,8 +268,8 @@
               </div>
             </div>
           </div>
-          <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>cmms-g3-prototype.vercel.app</span></div>
-            <video src="assets/video/cmms.mp4" poster="assets/video/cmms-poster.webp" muted loop playsinline preload="none" aria-label="Screen recording: a recurring breakdown insight, then maintenance reports"></video></div></div>
+          <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="url">cmms-g3-prototype.vercel.app</span><button class="vbtn" type="button" aria-label="Pause recording"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button></div>
+            <video src="assets/video/cmms.mp4" poster="assets/video/cmms-poster.webp" muted loop playsinline preload="none" aria-label="Screen recording: a recurring breakdown insight, then maintenance reports"></video><div class="vload" aria-live="polite"><i class="spin" aria-hidden="true"></i>Loading preview</div></div></div>
         </article>
 
       </div>
@@ -288,7 +298,7 @@
   <div class="wrap">
     <h2>Let's talk about your <em>next product.</em></h2>
     <div class="cta">
-      <a class="btn btn-dark" href="mailto:sheldondcostawork@gmail.com">sheldondcostawork@gmail.com <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
+      <a class="btn btn-dark mail" href="mailto:sheldondcostawork@gmail.com"><span>sheldondcostawork@gmail.com</span> <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
       <a class="btn btn-line" href="https://www.linkedin.com/in/sheldon-dcosta-4065ba221" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
     </div>
     <div class="foot"><span>Sheldon Dcosta</span><span>Prototypes use demo data.</span></div>
@@ -312,7 +322,7 @@
       s.setAttribute('aria-hidden', String(!on));
       s.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = on ? 0 : -1; });
       s.querySelectorAll('.login').forEach(function (l) { l.classList.remove('open'); });
-      if (on) { v.preload = 'auto'; if (!reduce) { v.currentTime = 0; v.play().catch(function () {}); } } else { v.pause(); }
+      if (on) { if (!reduce && v.dataset.userPaused !== '1') { v.currentTime = 0; play(v); } } else { v.pause(); }
     });
     dots.forEach(function (d, k) { d.setAttribute('aria-selected', String(k === i)); });
     if (user) paused = true;
@@ -344,11 +354,29 @@
   vp.addEventListener('pointerdown', function (e) { if (e.target.closest('a,button')) return; x0 = e.clientX; });
   vp.addEventListener('pointerup', function (e) { if (x0 === null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1), true); });
 
+  function play(v) {
+    var f = v.closest('.frame');
+    if (v.readyState < 3) f.classList.add('loading');
+    v.play().catch(function () { f.classList.remove('loading'); });
+  }
+  slides.forEach(function (s) {
+    var v = s.querySelector('video'), f = v.closest('.frame'), b = f.querySelector('.vbtn');
+    function label(playing) { b.querySelector('use').setAttribute('href', playing ? '#i-pause' : '#i-play'); b.querySelector('span').textContent = playing ? 'Pause' : 'Play'; b.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' recording'); }
+    v.addEventListener('waiting', function () { if (!v.paused) f.classList.add('loading'); });
+    v.addEventListener('playing', function () { f.classList.remove('loading'); label(true); });
+    v.addEventListener('pause', function () { f.classList.remove('loading'); label(false); });
+    b.addEventListener('click', function (e) { e.stopPropagation(); if (v.paused) { v.dataset.userPaused = ''; play(v); } else { v.dataset.userPaused = '1'; v.pause(); } paused = true; start(); });
+    if (reduce) label(false);
+  });
+
   var seen = false;
   new IntersectionObserver(function (es) {
     es.forEach(function (en) {
       var v = slides[i].querySelector('video');
-      if (en.isIntersecting) { if (!seen) { seen = true; go(0); } else if (!reduce) v.play().catch(function () {}); }
+      if (en.isIntersecting) {
+        if (!seen) { seen = true; slides.forEach(function (s, k) { var w = s.querySelector('video'); if (k) { w.preload = 'auto'; w.load(); } }); go(0); }
+        else if (!reduce && v.dataset.userPaused !== '1') play(v);
+      }
       else { v.pause(); }
     });
   }, { threshold: 0.25 }).observe(vp);
@@ -361,6 +389,15 @@
     document.querySelectorAll('.login.open').forEach(function (p) { if (!p.contains(e.target)) { p.classList.remove('open'); p.parentNode.querySelector('.logbtn').setAttribute('aria-expanded', 'false'); } });
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('.login.open').forEach(function (p) { p.classList.remove('open'); }); });
+
+  document.querySelectorAll('.mail').forEach(function (a) {
+    var t = a.querySelector('span'), orig = t.textContent;
+    a.addEventListener('click', function () {
+      if (navigator.clipboard) navigator.clipboard.writeText('sheldondcostawork@gmail.com').then(function () {
+        t.textContent = 'Email copied'; setTimeout(function () { t.textContent = orig; }, 1800);
+      });
+    });
+  });
 
   document.querySelectorAll('.cv').forEach(function (b) {
     var use = b.querySelector('use');
