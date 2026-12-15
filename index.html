@@ -3,224 +3,376 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sheldon Dcosta | Prototypes</title>
-<meta name="description" content="Working prototypes by Sheldon Dcosta, a technical, forward-deployed product manager in supply chain, manufacturing and AI.">
-<meta property="og:title" content="Sheldon Dcosta | Prototypes">
-<meta property="og:description" content="Supply chain visibility, factory maintenance and FMCG procurement prototypes you can open and use.">
-<meta property="og:image" content="https://sheldondcosta106.github.io/prototype-portfolio/assets/img/scv-2.webp">
+<title>Sheldon Dcosta | Product Manager</title>
+<meta name="description" content="Sheldon Dcosta, technical, forward-deployed product manager. Working prototypes in supply chain, manufacturing and AI.">
+<meta property="og:title" content="Sheldon Dcosta | Product Manager">
+<meta property="og:description" content="I build working prototypes, then take them to production.">
+<meta property="og:image" content="https://sheldondcosta106.github.io/prototype-portfolio/assets/video/scv-poster.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #111318;
-    --ink-2: #4a505b;
-    --ink-3: #676d78;
-    --line: #ebecef;
-    --tile: #f4f5f7;
+    --ink: #0e1014;
+    --ink-2: #4b515c;
+    --ink-3: #5f6570;
+    --line: #e7e7ea;
+    --stage: #f3f3f1;
     --paper: #ffffff;
+    --night: #0e1014;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --serif: "Instrument Serif", Georgia, serif;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scrollbar-color: #d3d6dc #fff; }
-  body {
-    margin: 0;
-    font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 16px;
-    line-height: 1.65;
-    color: var(--ink);
-    background: var(--paper);
-    -webkit-font-smoothing: antialiased;
-  }
-  ::selection { background: #111318; color: #fff; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-color: #cfd0d4 #fff; }
+  body { margin: 0; font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.6; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--ink); color: #fff; }
   a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
-  img { display: block; max-width: 100%; height: auto; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 28px; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+  img, video { display: block; max-width: 100%; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
 
-  /* Intro */
-  .intro { padding: 96px 0 72px; }
-  .me { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; }
-  .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 500; font-size: 15px; letter-spacing: 0.01em; }
-  .me b { display: block; font-weight: 500; font-size: 16px; line-height: 1.3; }
-  .me span { display: block; color: var(--ink-3); font-size: 14.5px; line-height: 1.3; }
-  .bio { font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.4; letter-spacing: -0.015em; font-weight: 500; margin: 0 0 28px; max-width: 30em; text-wrap: pretty; }
-  .bio .mute { color: var(--ink-3); }
-  .links { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 15px; }
-  .links a { text-decoration: none; color: var(--ink-2); display: inline-flex; align-items: center; gap: 5px; transition: color .2s; }
-  .links a:hover { color: var(--ink); }
-  .links svg { width: 12px; height: 12px; opacity: .7; }
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.96); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap { height: 72px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; text-decoration: none; }
+  .nav ul { list-style: none; display: flex; align-items: center; gap: 32px; margin: 0; padding: 0; font-size: 15px; }
+  .nav ul a { text-decoration: none; color: var(--ink-2); transition: color .2s; }
+  .nav ul a:hover { color: var(--ink); }
 
-  /* Section heading */
-  .label { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 22px; margin-bottom: 40px; }
-  .label h2 { font-size: 15px; font-weight: 500; margin: 0; }
-  .label span { font-size: 14px; color: var(--ink-3); }
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; border: 1px solid transparent; font-family: inherit; transition: background .25s, color .25s, border-color .25s; }
+  .btn svg { width: 15px; height: 15px; transition: transform .3s var(--ease); }
+  .btn:hover svg { transform: translate(2px, -2px); }
+  .btn.down:hover svg { transform: translateY(2px); }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .nav ul a.btn-dark { color: #fff; }
+  .btn-dark:hover { background: #2a2d34; }
+  .btn-line { border-color: #d6d7db; color: var(--ink); background: transparent; }
+  .btn-line:hover { border-color: var(--ink); }
+  .btn-sm { height: 40px; padding: 0 16px; font-size: 14px; }
+  .nav .btn-sm { height: 38px; }
 
-  /* Project */
-  .project { margin-bottom: 112px; }
-  .tile { display: block; background: var(--tile); border-radius: 18px; padding: 44px 44px 0; overflow: hidden; text-decoration: none; }
-  .tile img { border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgba(17,19,24,.06), 0 18px 40px -22px rgba(17,19,24,.35); transform-origin: 50% 100%; transition: transform .7s var(--ease); }
-  .tile:hover img { transform: scale(1.012); }
-  .ptitle { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 28px 0 6px; }
-  .ptitle h3 { font-size: 22px; font-weight: 500; letter-spacing: -0.015em; margin: 0; }
-  .ptitle .tags { font-size: 14px; color: var(--ink-3); white-space: nowrap; }
-  .sum { color: var(--ink-2); font-size: 17px; margin: 0 0 34px; max-width: 44em; }
+  /* Hero */
+  .hero { padding: 120px 0 96px; }
+  .hero h1 { font-size: clamp(3rem, 7vw, 6rem); line-height: 0.98; letter-spacing: -0.045em; font-weight: 600; margin: 0 0 36px; max-width: 13em; text-wrap: balance; }
+  .hero h1 em { font-size: 1.06em; letter-spacing: -0.02em; }
+  .hero .sub { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.55; color: var(--ink-2); max-width: 36em; margin: 0 0 40px; text-wrap: pretty; }
+  .hero .sub b { color: var(--ink); font-weight: 500; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
 
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding: 26px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .cols h4 { font-size: 13px; font-weight: 500; color: var(--ink-3); margin: 0 0 8px; }
-  .cols p, .cols li { font-size: 14.5px; color: var(--ink-2); line-height: 1.6; margin: 0; }
-  .cols ul { list-style: none; margin: 0; padding: 0; }
-  .cols li { margin: 0 0 6px; padding-left: 14px; position: relative; }
-  .cols li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 5px; height: 1px; background: var(--ink-3); }
-  .cols .num { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+  /* Work carousel */
+  .work { padding: 24px 0 120px; }
+  .work-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+  h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: -0.035em; font-weight: 600; margin: 0; }
+  .arrows { display: flex; gap: 10px; }
+  .arrow { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #d6d7db; background: #fff; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: border-color .2s; }
+  .arrow:hover { border-color: var(--ink); }
+  .arrow svg { width: 18px; height: 18px; }
 
-  .try { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; margin-top: 22px; }
-  .creds { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-3); }
-  .creds .role { margin-right: 2px; }
-  .creds .gap { width: 14px; }
-  .cv { appearance: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 6px; height: 28px; padding: 0 8px; cursor: pointer; font-family: "Geist Mono", ui-monospace, monospace; font-size: 12.5px; color: var(--ink); transition: border-color .2s, background .2s; }
+  .viewport { position: relative; border-radius: 28px; background: var(--stage); overflow: hidden; touch-action: pan-y; }
+  .track { display: flex; transition: transform .8s var(--ease); }
+  .slide { flex: 0 0 100%; display: grid; grid-template-columns: 4fr 7fr; gap: 56px; align-items: center; padding: 56px 0 56px 56px; min-height: 600px; }
+  .slide[aria-hidden="true"] .copy > * { opacity: 0; transform: translateY(12px); }
+  .copy > * { transition: opacity .6s var(--ease) .25s, transform .7s var(--ease) .25s; }
+  .tags { font-size: 13.5px; color: var(--ink-3); margin: 0 0 18px; }
+  .slide h3 { font-size: clamp(1.9rem, 2.8vw, 2.4rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; margin: 0 0 14px; }
+  .slide .one { font-size: 17px; color: var(--ink-2); margin: 0 0 32px; max-width: 26em; }
+  .metric { border-top: 1px solid #dcdcdf; padding-top: 22px; margin-bottom: 34px; }
+  .metric .big { display: block; font-family: var(--serif); font-style: italic; font-size: clamp(2.6rem, 4vw, 3.5rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .metric .lbl { font-size: 15px; color: var(--ink-2); max-width: 24em; display: block; }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; position: relative; }
+  .note { font-size: 13.5px; color: var(--ink-3); }
+
+  .login { position: absolute; left: 0; bottom: calc(100% + 12px); z-index: 5; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: 0 2px 6px rgba(14,16,20,.08); min-width: 290px; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s var(--ease), transform .3s var(--ease); }
+  .login.open { opacity: 1; transform: none; pointer-events: auto; }
+  .login p { margin: 0 0 8px; font-size: 13px; color: var(--ink-3); }
+  .login .row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .login .row:last-child { margin-bottom: 0; }
+  .cv { appearance: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 8px; height: 30px; padding: 0 9px; cursor: pointer; font-family: "Geist Mono", ui-monospace, monospace; font-size: 12.5px; color: var(--ink); transition: border-color .2s, background .2s; }
   .cv svg { width: 12px; height: 12px; color: var(--ink-3); }
-  .cv:hover { border-color: #d3d6dc; background: var(--tile); }
-  .cv.done { border-color: #c6e5d3; background: #f1faf5; }
-  .cv.done svg { color: #157a4a; }
-  .open { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background .2s; }
-  .open:hover { background: #2a2e37; }
-  .open svg { width: 12px; height: 12px; }
+  .cv:hover { border-color: #c9cacf; background: var(--stage); }
+  .cv.done { border-color: #bfe3cf; background: #f0f9f4; }
+  .cv.done svg { color: #15784a; }
 
-  footer { border-top: 1px solid var(--line); padding: 32px 0 56px; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 14px; color: var(--ink-3); }
-  footer a { color: var(--ink-2); text-decoration: none; margin-left: 22px; }
-  footer a:first-child { margin-left: 0; }
-  footer a:hover { color: var(--ink); }
+  .frame { border-radius: 14px 0 0 14px; overflow: hidden; background: #fff; box-shadow: 0 28px 48px -28px rgba(14,16,20,.4), 0 2px 6px rgba(14,16,20,.06); }
+  .bar { height: 36px; display: flex; align-items: center; gap: 7px; padding: 0 16px; background: #fafafa; border-bottom: 1px solid var(--line); }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: #e0e0e4; }
+  .bar span { margin-left: 14px; font-family: "Geist Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; background: #fff; }
 
-  @media (max-width: 760px) {
-    .wrap { padding: 0 20px; }
-    .intro { padding: 56px 0 48px; }
-    .tile { padding: 20px 20px 0; border-radius: 14px; }
-    .ptitle { flex-direction: column; gap: 2px; }
-    .cols { grid-template-columns: 1fr; gap: 20px; }
-    .project { margin-bottom: 80px; }
-    .sum { font-size: 16px; }
-    .bio { font-size: 1.2rem; }
-    .me span { font-size: 14px; }
+  .dots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 26px; }
+  .dot { appearance: none; border: 0; background: none; padding: 16px 0 0; text-align: left; cursor: pointer; font: inherit; color: var(--ink-3); position: relative; transition: color .3s; }
+  .dot::before, .dot .fill { content: ""; position: absolute; left: 0; top: 0; height: 2px; border-radius: 2px; }
+  .dot::before { right: 0; background: #e2e2e5; }
+  .dot .fill { width: 0; background: var(--ink); }
+  .dot b { display: block; font-weight: 500; font-size: 15px; }
+  .dot span { font-size: 13.5px; }
+  .dot[aria-selected="true"], .dot:hover { color: var(--ink); }
+
+  /* Approach */
+  .approach { padding: 120px 0; border-top: 1px solid var(--line); }
+  .approach h2 { max-width: 14em; margin-bottom: 64px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .step .n { font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--ink-3); margin-bottom: 18px; display: block; }
+  .step h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 10px; }
+  .step p { margin: 0 0 22px; color: var(--ink-2); font-size: 16px; max-width: 24em; }
+  .step .proof { font-size: 14px; color: var(--ink); border-top: 1px solid var(--line); padding-top: 14px; font-variant-numeric: tabular-nums; }
+
+  /* Contact */
+  .contact { background: var(--night); color: #f4f4f5; padding: 128px 0 56px; }
+  .contact h2 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.045em; max-width: 12em; margin-bottom: 40px; }
+  .contact .btn-dark { background: #fff; color: var(--ink); }
+  .contact .btn-dark:hover { background: #e9e9ec; }
+  .contact .btn-line { border-color: #3a3d45; color: #f4f4f5; }
+  .contact .btn-line:hover { border-color: #f4f4f5; }
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 120px; padding-top: 24px; border-top: 1px solid #262930; font-size: 14px; color: #a2a6af; }
+
+  @media (max-width: 960px) {
+    .slide { grid-template-columns: 1fr; gap: 32px; padding: 36px 0 0 28px; min-height: 0; }
+    .copy { padding-right: 28px; }
+    .steps { grid-template-columns: 1fr; gap: 40px; }
+    .hero { padding: 72px 0; }
   }
-  @media (prefers-reduced-motion: reduce) { .tile img { transition: none; } }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    .nav ul li.hide-sm { display: none; }
+    .hero { padding: 48px 0 56px; }
+    .hero h1 { margin-bottom: 24px; }
+    .hero .sub { margin-bottom: 28px; }
+    .arrows { display: none; }
+    .viewport { border-radius: 20px; }
+    .slide { padding: 28px 0 0 20px; }
+    .copy { padding-right: 20px; }
+    .dots { gap: 12px; }
+    .dot span { display: none; }
+    .dot b { font-size: 13.5px; line-height: 1.3; }
+    .work, .approach { padding-bottom: 88px; }
+    .approach { padding-top: 88px; }
+    .contact { padding-top: 88px; }
+    .foot { margin-top: 72px; }
+    .login { min-width: 0; width: calc(100vw - 80px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .track, .copy > * { transition: none; }
+  }
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-out" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></symbol>
+  <symbol id="i-ne" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M4 9l4 4 4-4"/></symbol>
+  <symbol id="i-l" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5L7 10l5.5 5.5"/></symbol>
+  <symbol id="i-r" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5L13 10l-5.5 5.5"/></symbol>
   <symbol id="i-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h.5"/></symbol>
   <symbol id="i-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></symbol>
 </svg>
 
-<header class="intro">
+<nav class="nav">
   <div class="wrap">
-    <div class="me">
-      <div class="avatar" aria-hidden="true">SD</div>
-      <div><b>Sheldon Dcosta</b><span>Technical, forward-deployed product manager</span></div>
+    <a class="logo" href="#top">Sheldon Dcosta</a>
+    <ul>
+      <li class="hide-sm"><a href="#work">Work</a></li>
+      <li class="hide-sm"><a href="#approach">Approach</a></li>
+      <li><a class="btn btn-dark btn-sm" href="mailto:sheldondcostawork@gmail.com">Get in touch</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>I build <em>working prototypes,</em> then take them to <em>production.</em></h1>
+    <p class="sub">Technical, forward-deployed product manager in supply chain, manufacturing and AI. As the first PM hire at Heizen, I took <b>11 products from pilot to production</b> in just over a year.</p>
+    <div class="cta">
+      <a class="btn btn-dark down" href="#work">View projects <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/sheldon-dcosta-4065ba221" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
     </div>
-    <h1 class="bio">I build working prototypes during discovery, so clients use the product before production code is written. <span class="mute">As Heizen's first PM hire, I took 11 products past pilot into production in just over a year, across supply chain, manufacturing and AI.</span></h1>
-    <nav class="links" aria-label="Contact">
-      <a href="https://www.linkedin.com/in/sheldon-dcosta-4065ba221" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true"><use href="#i-out"/></svg></a>
-      <a href="mailto:sheldondcostawork@gmail.com">Email <svg aria-hidden="true"><use href="#i-out"/></svg></a>
-    </nav>
   </div>
 </header>
 
-<main class="wrap" id="prototypes">
-  <div class="label"><h2>Prototypes</h2><span>3 projects, demo data</span></div>
-
-  <article class="project" aria-labelledby="h-scv">
-    <a class="tile" href="https://supply-chain-tool-iota.vercel.app/login" target="_blank" rel="noopener" aria-label="Open the Supply Chain Visibility Tool prototype">
-      <img src="assets/img/scv-2.webp" width="2400" height="1500" alt="Supply Chain Visibility Tool: sales orders, each tracked through numbered stage gates from material availability onward">
-    </a>
-    <div class="ptitle"><h3 id="h-scv">Supply Chain Visibility Tool</h3><span class="tags">Supply chain, Manufacturing</span></div>
-    <p class="sum">Order tracking from intake to dispatch, built around the stage gates every order passes through.</p>
-    <div class="cols">
-      <div><h4>Problem</h4><p>Orders were tracked across spreadsheets, email and phone calls. Tracing one meant checking several sheets and calling the factory, so orders slipped without warning.</p></div>
-      <div><h4>What I built</h4><ul>
-        <li>Stage gates per order, dated from lead times and plant capacity</li>
-        <li>Delay tracking that flags the late stage early</li>
-        <li>OTIF reporting and an AI assistant for order questions</li>
-      </ul></div>
-      <div><h4>Result</h4><p>Live in <span class="num">6 weeks</span> at ITC Spices. On-time, in-full delivery rose from <span class="num">about 75% to 90%</span>, and manual order reporting fell <span class="num">90%</span> for 100 daily users across 10 factories.</p></div>
-    </div>
-    <div class="try">
-      <div class="creds"><span class="role">Admin</span>
-        <button class="cv" data-copy="admin@demo.com" aria-label="Copy admin email">admin@demo.com<svg aria-hidden="true"><use href="#i-copy"/></svg></button>
-        <button class="cv" data-copy="12345678" aria-label="Copy admin password">12345678<svg aria-hidden="true"><use href="#i-copy"/></svg></button>
-        <span class="gap"></span><span class="role">Manager</span>
-        <button class="cv" data-copy="manager@demo.com" aria-label="Copy manager email">manager@demo.com<svg aria-hidden="true"><use href="#i-copy"/></svg></button>
-      </div>
-      <a class="open" href="https://supply-chain-tool-iota.vercel.app/login" target="_blank" rel="noopener">Open prototype <svg aria-hidden="true"><use href="#i-out"/></svg></a>
-    </div>
-  </article>
-
-  <article class="project" aria-labelledby="h-proc">
-    <a class="tile" href="https://procurement-platform-demo.vercel.app/dashboard" target="_blank" rel="noopener" aria-label="Open the Procurement Platform prototype">
-      <img src="assets/img/proc-1.webp" width="2400" height="1500" loading="lazy" alt="Procurement Platform command center: OTIF 92.4%, case fill rate 96.1%, open orders, inventory days, demand against supply and alerts">
-    </a>
-    <div class="ptitle"><h3 id="h-proc">Procurement Platform</h3><span class="tags">FMCG, AI copilot</span></div>
-    <p class="sum">A supply chain suite for an FMCG manufacturer, with procurement at its core and an AI copilot.</p>
-    <div class="cols">
-      <div><h4>Problem</h4><p>Procurement, production, quality, inventory and dispatch ran in separate tools, so buyers could not see how a late purchase order hit deliveries or cash.</p></div>
-      <div><h4>What I built</h4><ul>
-        <li>Requisitions, purchase orders, goods receipts and suppliers</li>
-        <li>Procurement forecast and a cash flow and budget view</li>
-        <li>Connected production, quality, inventory and dispatch</li>
-      </ul></div>
-      <div><h4>AI copilot</h4><p>Traces an at-risk order back to its root cause, recommends suppliers, forecasts cash flow and drafts purchase orders.</p></div>
-    </div>
-    <div class="try">
-      <div class="creds"><span class="role">No login needed. Guided tour at the top right.</span></div>
-      <a class="open" href="https://procurement-platform-demo.vercel.app/dashboard" target="_blank" rel="noopener">Open prototype <svg aria-hidden="true"><use href="#i-out"/></svg></a>
-    </div>
-  </article>
-
-  <article class="project" aria-labelledby="h-cmms">
-    <a class="tile" href="https://cmms-g3-prototype.vercel.app/login" target="_blank" rel="noopener" aria-label="Open the Factory CMMS prototype">
-      <img src="assets/img/cmms-reports.webp" width="2400" height="1500" loading="lazy" alt="Factory CMMS reports: monthly maintenance pack, PM compliance scorecard, cost summary, RCA action status and downtime Pareto">
-    </a>
-    <div class="ptitle"><h3 id="h-cmms">Factory CMMS</h3><span class="tags">Manufacturing, Maintenance</span></div>
-    <p class="sum">A maintenance management system for a large food-processing factory.</p>
-    <div class="cols">
-      <div><h4>Problem</h4><p>Plant managers needed one place to see why machines stop, what each stoppage costs in output, and whether preventive maintenance is on schedule.</p></div>
-      <div><h4>What I built</h4><ul>
-        <li>Downtime by line and machine, with MTBF and MTTR</li>
-        <li>Preventive maintenance plans with overdue alerts</li>
-        <li>Breakdown work orders, root-cause analysis and spares</li>
-      </ul></div>
-      <div><h4>Result</h4><p>Designed from interviews with the plant manager, line workers and maintenance staff. Prototype approved.</p></div>
-    </div>
-    <div class="try">
-      <div class="creds"><span class="role">Admin</span>
-        <button class="cv" data-copy="admin@demo.app" aria-label="Copy admin email">admin@demo.app<svg aria-hidden="true"><use href="#i-copy"/></svg></button>
-        <button class="cv" data-copy="Admin@123" aria-label="Copy admin password">Admin@123<svg aria-hidden="true"><use href="#i-copy"/></svg></button>
-      </div>
-      <a class="open" href="https://cmms-g3-prototype.vercel.app/login" target="_blank" rel="noopener">Open prototype <svg aria-hidden="true"><use href="#i-out"/></svg></a>
-    </div>
-  </article>
-</main>
-
-<footer>
+<section class="work" id="work" aria-roledescription="carousel" aria-label="Selected prototypes">
   <div class="wrap">
-    <span>Sheldon Dcosta</span>
-    <span><a href="https://www.linkedin.com/in/sheldon-dcosta-4065ba221" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:sheldondcostawork@gmail.com">sheldondcostawork@gmail.com</a></span>
+    <div class="work-head">
+      <h2>Selected prototypes</h2>
+      <div class="arrows">
+        <button class="arrow" id="prev" aria-label="Previous project"><svg aria-hidden="true"><use href="#i-l"/></svg></button>
+        <button class="arrow" id="next" aria-label="Next project"><svg aria-hidden="true"><use href="#i-r"/></svg></button>
+      </div>
+    </div>
+
+    <div class="viewport" id="viewport">
+      <div class="track" id="track">
+
+        <article class="slide" aria-roledescription="slide" aria-label="1 of 3: Supply Chain Visibility Tool">
+          <div class="copy">
+            <p class="tags">Supply chain · Manufacturing · AI assistant</p>
+            <h3>Supply Chain Visibility Tool</h3>
+            <p class="one">Tracks every order through its stage gates, from intake to dispatch, so late orders surface before the ship date.</p>
+            <div class="metric"><span class="big">75% to 90%</span><span class="lbl">on-time, in-full delivery at ITC Spices, live in 6 weeks</span></div>
+            <div class="acts">
+              <a class="btn btn-dark btn-sm" href="https://supply-chain-tool-iota.vercel.app/login" target="_blank" rel="noopener">Open prototype <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
+              <button class="btn btn-line btn-sm logbtn" aria-expanded="false">Demo login</button>
+              <div class="login" role="dialog" aria-label="Demo login">
+                <p>Admin</p>
+                <div class="row"><button class="cv" data-copy="admin@demo.com" aria-label="Copy admin email">admin@demo.com<svg aria-hidden="true"><use href="#i-copy"/></svg></button><button class="cv" data-copy="12345678" aria-label="Copy admin password">12345678<svg aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+                <p>Stage gate manager</p>
+                <div class="row"><button class="cv" data-copy="manager@demo.com" aria-label="Copy manager email">manager@demo.com<svg aria-hidden="true"><use href="#i-copy"/></svg></button><button class="cv" data-copy="12345678" aria-label="Copy manager password">12345678<svg aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+              </div>
+            </div>
+          </div>
+          <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>supply-chain-tool-iota.vercel.app</span></div>
+            <video src="assets/video/scv.mp4" poster="assets/video/scv-poster.webp" muted loop playsinline preload="metadata" aria-label="Screen recording: scrolling sales orders and their stage gates, then the OTIF dashboard"></video></div></div>
+        </article>
+
+        <article class="slide" aria-roledescription="slide" aria-label="2 of 3: Procurement Platform" aria-hidden="true">
+          <div class="copy">
+            <p class="tags">FMCG · Procurement · AI copilot</p>
+            <h3>Procurement Platform</h3>
+            <p class="one">Connects procurement, production, quality, inventory and dispatch, so buyers see how one late purchase order hits deliveries and cash.</p>
+            <div class="metric"><span class="big">Ask, then act</span><span class="lbl">an AI copilot traces an at-risk order back to the purchase order blocking it</span></div>
+            <div class="acts">
+              <a class="btn btn-dark btn-sm" href="https://procurement-platform-demo.vercel.app/dashboard" target="_blank" rel="noopener" tabindex="-1">Open prototype <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
+              <span class="note">No login needed</span>
+            </div>
+          </div>
+          <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>procurement-platform-demo.vercel.app</span></div>
+            <video src="assets/video/proc.mp4" poster="assets/video/proc-poster.webp" muted loop playsinline preload="none" aria-label="Screen recording: the supply chain command center, then the AI copilot answering why a product is at OTIF risk"></video></div></div>
+        </article>
+
+        <article class="slide" aria-roledescription="slide" aria-label="3 of 3: Factory CMMS" aria-hidden="true">
+          <div class="copy">
+            <p class="tags">Manufacturing · Maintenance</p>
+            <h3>Factory CMMS</h3>
+            <p class="one">Shows plant managers why machines stop, what each stoppage costs in output, and whether preventive maintenance is on schedule.</p>
+            <div class="metric"><span class="big">Approved</span><span class="lbl">by the client, designed from interviews with plant and maintenance teams</span></div>
+            <div class="acts">
+              <a class="btn btn-dark btn-sm" href="https://cmms-g3-prototype.vercel.app/login" target="_blank" rel="noopener" tabindex="-1">Open prototype <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
+              <button class="btn btn-line btn-sm logbtn" aria-expanded="false" tabindex="-1">Demo login</button>
+              <div class="login" role="dialog" aria-label="Demo login">
+                <p>Admin</p>
+                <div class="row"><button class="cv" data-copy="admin@demo.app" aria-label="Copy admin email">admin@demo.app<svg aria-hidden="true"><use href="#i-copy"/></svg></button><button class="cv" data-copy="Admin@123" aria-label="Copy admin password">Admin@123<svg aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+              </div>
+            </div>
+          </div>
+          <div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>cmms-g3-prototype.vercel.app</span></div>
+            <video src="assets/video/cmms.mp4" poster="assets/video/cmms-poster.webp" muted loop playsinline preload="none" aria-label="Screen recording: a recurring breakdown insight, then maintenance reports"></video></div></div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="dots" role="tablist" aria-label="Choose a project">
+      <button class="dot" role="tab" aria-selected="true"><i class="fill"></i><b>Supply Chain Visibility</b><span>Stage gates and OTIF</span></button>
+      <button class="dot" role="tab" aria-selected="false"><i class="fill"></i><b>Procurement Platform</b><span>AI copilot</span></button>
+      <button class="dot" role="tab" aria-selected="false"><i class="fill"></i><b>Factory CMMS</b><span>Maintenance</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="wrap">
+    <h2>How I take a product from <em>discovery</em> to <em>daily use.</em></h2>
+    <div class="steps">
+      <div class="step"><span class="n">i.</span><h3>Go on site</h3><p>I run discovery where the work happens, on factory floors and in head offices, with the people who will use the product.</p><div class="proof">3 months on site at ITC, 5 factories visited</div></div>
+      <div class="step"><span class="n">ii.</span><h3>Prototype in a week</h3><p>Users click through a working prototype instead of reading a requirements document, so scope is settled early.</p><div class="proof">Discovery cut from 1-1.5 months to 2 weeks</div></div>
+      <div class="step"><span class="n">iii.</span><h3>Ship and drive adoption</h3><p>I take it to production in weeks, then stay with the teams and ship fixes until they use it every day.</p><div class="proof">Head office users from 5 to 55 in 3 weeks</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk about your <em>next product.</em></h2>
+    <div class="cta">
+      <a class="btn btn-dark" href="mailto:sheldondcostawork@gmail.com">sheldondcostawork@gmail.com <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/sheldon-dcosta-4065ba221" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
+    </div>
+    <div class="foot"><span>Sheldon Dcosta</span><span>Prototypes use demo data.</span></div>
   </div>
 </footer>
 
 <script>
+(function () {
+  var nav = document.querySelector('.nav');
+  addEventListener('scroll', function () { nav.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
+  var track = document.getElementById('track'), slides = [].slice.call(track.children);
+  var dots = [].slice.call(document.querySelectorAll('.dot'));
+  var vp = document.getElementById('viewport'), i = 0, t0 = 0, raf = null;
+  var DUR = 9000, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, paused = false;
+
+  function go(n, user) {
+    i = (n + slides.length) % slides.length;
+    track.style.transform = 'translateX(' + (-100 * i) + '%)';
+    slides.forEach(function (s, k) {
+      var on = k === i, v = s.querySelector('video');
+      s.setAttribute('aria-hidden', String(!on));
+      s.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = on ? 0 : -1; });
+      s.querySelectorAll('.login').forEach(function (l) { l.classList.remove('open'); });
+      if (on) { v.preload = 'auto'; if (!reduce) { v.currentTime = 0; v.play().catch(function () {}); } } else { v.pause(); }
+    });
+    dots.forEach(function (d, k) { d.setAttribute('aria-selected', String(k === i)); });
+    if (user) paused = true;
+    start();
+  }
+  function tick(now) {
+    if (!t0) t0 = now;
+    var p = Math.min((now - t0) / DUR, 1);
+    dots[i].querySelector('.fill').style.width = (p * 100) + '%';
+    if (p >= 1) { go(i + 1); return; }
+    raf = requestAnimationFrame(tick);
+  }
+  function start() {
+    cancelAnimationFrame(raf); t0 = 0;
+    dots.forEach(function (d) { d.querySelector('.fill').style.width = '0'; });
+    if (paused || reduce) { dots[i].querySelector('.fill').style.width = '100%'; return; }
+    raf = requestAnimationFrame(tick);
+  }
+  document.getElementById('prev').onclick = function () { go(i - 1, true); };
+  document.getElementById('next').onclick = function () { go(i + 1, true); };
+  dots.forEach(function (d, k) { d.onclick = function () { go(k, true); }; });
+  vp.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') go(i + 1, true);
+    if (e.key === 'ArrowLeft') go(i - 1, true);
+  });
+  vp.addEventListener('mouseenter', function () { if (!paused) { paused = true; start(); } });
+
+  var x0 = null;
+  vp.addEventListener('pointerdown', function (e) { if (e.target.closest('a,button')) return; x0 = e.clientX; });
+  vp.addEventListener('pointerup', function (e) { if (x0 === null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1), true); });
+
+  var seen = false;
+  new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      var v = slides[i].querySelector('video');
+      if (en.isIntersecting) { if (!seen) { seen = true; go(0); } else if (!reduce) v.play().catch(function () {}); }
+      else { v.pause(); }
+    });
+  }, { threshold: 0.25 }).observe(vp);
+
+  document.querySelectorAll('.logbtn').forEach(function (b) {
+    var pop = b.parentNode.querySelector('.login');
+    b.addEventListener('click', function (e) { e.stopPropagation(); var o = pop.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); paused = true; start(); });
+  });
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('.login.open').forEach(function (p) { if (!p.contains(e.target)) { p.classList.remove('open'); p.parentNode.querySelector('.logbtn').setAttribute('aria-expanded', 'false'); } });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('.login.open').forEach(function (p) { p.classList.remove('open'); }); });
+
   document.querySelectorAll('.cv').forEach(function (b) {
     var use = b.querySelector('use');
-    b.addEventListener('click', function () {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
       navigator.clipboard.writeText(b.dataset.copy).then(function () {
         b.classList.add('done'); use.setAttribute('href', '#i-check');
-        setTimeout(function () { b.classList.remove('done'); use.setAttribute('href', '#i-copy'); }, 1600);
+        setTimeout(function () { b.classList.remove('done'); use.setAttribute('href', '#i-copy'); }, 1500);
       });
     });
   });
+})();
 </script>
 </body>
 </html>
