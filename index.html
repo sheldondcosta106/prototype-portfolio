@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheldon Dcosta | Prototype Portfolio</title>
+<meta name="description" content="Working prototypes by Sheldon Dcosta, a technical, forward-deployed product manager building supply chain and manufacturing software.">
+<style>
+  :root {
+    --ink: #1b1f24;
+    --muted: #57606a;
+    --line: #d8dee4;
+    --bg: #f6f8fa;
+    --card: #ffffff;
+    --accent: #0b5cad;
+    --accent-soft: #e8f1fb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px 64px; }
+  header h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  header .role { font-size: 1.05rem; color: var(--muted); margin: 0 0 16px; }
+  header .links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.95rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .intro { margin: 28px 0 8px; font-size: 1rem; }
+  .note {
+    margin: 20px 0 36px;
+    padding: 14px 16px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    font-size: 0.92rem;
+    color: #24384f;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px 24px 20px;
+    margin-bottom: 22px;
+  }
+  .card h2 { font-size: 1.3rem; margin: 0 0 2px; }
+  .card .what { color: var(--muted); margin: 0 0 16px; font-size: 0.97rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+  .tag {
+    font-size: 0.78rem;
+    padding: 2px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    background: var(--bg);
+  }
+  .card h3 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 16px 0 6px;
+  }
+  .card p { margin: 0; }
+  .card ul { margin: 0; padding-left: 20px; }
+  .card li { margin: 3px 0; }
+  .try {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.93rem;
+  }
+  .btn:hover { text-decoration: none; background: #094c90; }
+  .creds { font-size: 0.9rem; color: var(--muted); }
+  .creds code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: var(--ink);
+  }
+  footer { margin-top: 40px; font-size: 0.88rem; color: var(--muted); }
+  @media (max-width: 560px) {
+    .wrap { padding: 32px 16px 48px; }
+    .card { padding: 20px 18px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Sheldon Dcosta</h1>
+  <p class="role">Technical, forward-deployed product manager | Supply chain, manufacturing and AI</p>
+  <div class="links">
+    <a href="https://www.linkedin.com/in/sheldon-dcosta-4065ba221">LinkedIn</a>
+    <a href="mailto:sheldondcostawork@gmail.com">sheldondcostawork@gmail.com</a>
+  </div>
+</header>
+
+<p class="intro">
+  I build working prototypes during discovery so clients can use the product before a line of production code is written.
+  As the first PM hire at Heizen, I took 11 products past pilot into production in just over a year. The prototypes below
+  show the kind of systems I design: problem first, then the workflow, then the product.
+</p>
+
+<div class="note">
+  These are generic prototypes built in the domains and industries of my work. Most projects from my tenure are covered by
+  intellectual property agreements and cannot be shared publicly. I am happy to walk through them live on request.
+</div>
+
+<section class="card">
+  <h2>Supply Chain Visibility Tool</h2>
+  <p class="what">Order tracking from order intake to dispatch, built around the stage gates each order passes through.</p>
+  <div class="tags">
+    <span class="tag">Manufacturing</span><span class="tag">Supply chain</span><span class="tag">OTIF</span><span class="tag">AI assistant</span>
+  </div>
+
+  <h3>Problem</h3>
+  <p>Teams tracked orders across spreadsheets, email and phone calls. Tracing a single order meant checking several
+     sheets and calling the factory, orders slipped without warning, and on-time, in-full delivery suffered because
+     nobody had one live view.</p>
+
+  <h3>What I built</h3>
+  <ul>
+    <li>A pipeline of stage gates for each customer order, with planned dates worked out from lead times and plant capacity.</li>
+    <li>Delay tracking that flags which stage is late and pushes the forecast out, so problems surface before the ship date.</li>
+    <li>OTIF reporting at market, customer and internal level, plus a visibility score for how much of the order book is tracked.</li>
+    <li>Separate views for leadership and for stage-gate managers on the floor, and an AI assistant that answers questions about orders in plain language with charts.</li>
+  </ul>
+
+  <h3>Key decisions</h3>
+  <ul>
+    <li>Built visibility before forecasting: factory visits showed lost and untracked orders were the problem to solve first.</li>
+    <li>Kept the screens spreadsheet-like, down to arrow-key navigation, because users lived in Excel.</li>
+  </ul>
+
+  <h3>Outcome</h3>
+  <p>The same concept was built and used for companies such as ITC, Legendairy Milk and DHL. At ITC Spices it went to
+     production in 6 weeks, raised on-time, in-full delivery from about 75% to 90%, and cut manual order reporting by 90%
+     (200+ hours a week) for 100 daily users across 10 factories.</p>
+
+  <div class="try">
+    <a class="btn" href="https://supply-chain-tool-iota.vercel.app/login" target="_blank" rel="noopener">Open prototype</a>
+    <span class="creds">Admin: <code>admin@demo.com</code> / <code>12345678</code><br>
+      Stage gate manager: <code>manager@demo.com</code> / <code>12345678</code></span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Factory CMMS</h2>
+  <p class="what">A maintenance management system for a large food-processing factory.</p>
+  <div class="tags">
+    <span class="tag">Manufacturing</span><span class="tag">Maintenance</span><span class="tag">MTBF / MTTR</span><span class="tag">Compliance</span>
+  </div>
+
+  <h3>Problem</h3>
+  <p>Plant and maintenance managers needed one place to see why machines stop, what each stoppage costs in output,
+     whether preventive maintenance is on schedule, and which spares are running low.</p>
+
+  <h3>What I built</h3>
+  <ul>
+    <li>Downtime by machine, line and section with reason codes, trends, Pareto charts, MTBF and MTTR.</li>
+    <li>Production impact: planned against actual output per shift, and output lost to downtime.</li>
+    <li>Preventive maintenance on calendar, run-hour or whichever-comes-first plans, with checklists and overdue alerts.</li>
+    <li>Breakdown work orders with assignment, response and repair times, escalation and root-cause analysis.</li>
+    <li>Stores and spares, compliance (calibration, vendor visits, statutory inspections) and drill-down reports from plant to machine.</li>
+  </ul>
+
+  <h3>Key decisions</h3>
+  <ul>
+    <li>Designed from interviews with the plant manager, line workers and maintenance staff, not from a template.</li>
+    <li>Each user signs in and lands on their own work, so technicians see their jobs and managers see the plant.</li>
+  </ul>
+
+  <h3>Outcome</h3>
+  <p>Prototype approved by the client.</p>
+
+  <div class="try">
+    <a class="btn" href="https://cmms-g3-prototype.vercel.app/login" target="_blank" rel="noopener">Open prototype</a>
+    <span class="creds">Login: <code>admin@demo.app</code> / <code>Admin@123</code></span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Procurement Platform (FMCG)</h2>
+  <p class="what">A supply chain suite for a consumer-goods manufacturer, with procurement at its core and an AI copilot.</p>
+  <div class="tags">
+    <span class="tag">FMCG</span><span class="tag">Procurement</span><span class="tag">Inventory</span><span class="tag">AI copilot</span>
+  </div>
+
+  <h3>Problem</h3>
+  <p>Procurement, production, quality, inventory and dispatch usually run in separate tools, so buyers cannot see
+     how a late purchase order affects production and deliveries, or how much cash is committed.</p>
+
+  <h3>What I built</h3>
+  <ul>
+    <li>A command center with search across every supply chain record.</li>
+    <li>The full procurement flow: purchase requisitions, purchase orders, goods receipts, returns to supplier and supplier records.</li>
+    <li>Procurement forecasting and a cash flow and budget view.</li>
+    <li>Connected modules for sales orders, production, quality control, inventory, distribution, dispatch, returns and analytics.</li>
+    <li>An AI procurement copilot that diagnoses supply chain issues, recommends suppliers, forecasts cash flow and drafts purchase orders.</li>
+  </ul>
+
+  <h3>Try it</h3>
+  <p>No login needed. Use the guided tour button at the top right for a walkthrough.</p>
+
+  <div class="try">
+    <a class="btn" href="https://procurement-platform-demo.vercel.app/dashboard" target="_blank" rel="noopener">Open prototype</a>
+    <span class="creds">Guided tour: top right of the dashboard</span>
+  </div>
+</section>
+
+<footer>
+  More prototypes are being added.
+</footer>
+
+</div>
+</body>
+</html>
